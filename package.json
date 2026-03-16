@@ -1,0 +1,73 @@
+{
+  "name": "my-browser",
+  "productName": "MyBrowser",
+  "version": "1.0.0",
+  "description": "Simple Electron Browser with auto-update support",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron-forge start",
+    "package": "electron-forge package",
+    "make": "electron-forge make",
+    "make:squirrel": "electron-forge make --targets @electron-forge/maker-squirrel",
+    "make:wix": "electron-forge make --targets @electron-forge/maker-wix",
+    "publish": "electron-forge publish",
+    "build": "electron-builder --win",
+    "release": "electron-builder --win --publish always"
+  },
+  "build": {
+    "appId": "com.perusahaan.aplikasi",
+    "productName": "my-browser",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/main.js",
+      "src/preload.js",
+      "src/renderer.js",
+      "src/index.html",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "my-browser"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "ZaenalMaestro",
+      "repo": "my-browser",
+      "releaseType": "release"
+    }
+  },
+  "keywords": [
+    "electron",
+    "browser"
+  ],
+  "author": "Zaenal",
+  "license": "MIT",
+  "devDependencies": {
+    "@electron-forge/cli": "^7.4.0",
+    "@electron-forge/maker-squirrel": "^7.4.0",
+    "@electron-forge/maker-wix": "^7.4.0",
+    "@electron-forge/maker-zip": "^7.4.0",
+    "@electron-forge/plugin-auto-unpack-natives": "^7.4.0",
+    "electron": "^31.0.0",
+    "electron-builder": "^26.8.1"
+  },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "electron-log": "^5.4.3",
+    "electron-squirrel-startup": "^1.0.1",
+    "electron-updater": "^6.8.3"
+  }
+}
