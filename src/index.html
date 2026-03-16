@@ -13,21 +13,34 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap');
+
     :root {
-      --bg-deep:    #0d0d1a;
-      --bg-mid:     #14142b;
-      --bg-panel:   #1a1a35;
-      --bg-input:   #22224a;
-      --accent:     #6c63ff;
-      --accent-dim: #4a42cc;
-      --accent-glow:#6c63ff44;
-      --success:    #00e5a0;
-      --warning:    #ffb347;
-      --danger:     #ff5f6d;
-      --text:       #e8e8ff;
-      --text-dim:   #8888bb;
-      --border:     #2a2a55;
-      --radius:     8px;
+      --bg-deep:     #f5f4f0;
+      --bg-mid:      #efede8;
+      --bg-panel:    #ffffff;
+      --bg-input:    #f0efe9;
+      --bg-hover:    #e8e6df;
+      --accent:      #4338ca;
+      --accent-dim:  #3730a3;
+      --accent-soft: #eef2ff;
+      --accent-glow: rgba(67,56,202,0.14);
+      --success:     #059669;
+      --success-soft:#ecfdf5;
+      --warning:     #d97706;
+      --warning-soft:#fffbeb;
+      --danger:      #dc2626;
+      --danger-soft: #fef2f2;
+      --text:        #1c1917;
+      --text-dim:    #78716c;
+      --text-faint:  #c4bfb8;
+      --border:      #e5e2db;
+      --border-mid:  #d4d0c8;
+      --radius:      9px;
+      --radius-lg:   14px;
+      --shadow-sm:   0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md:   0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+      --shadow-lg:   0 20px 60px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.06);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -35,14 +48,14 @@
     body {
       background: var(--bg-deep);
       color: var(--text);
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       display: flex;
       flex-direction: column;
       height: 100vh;
       overflow: hidden;
     }
 
-    /* ── TOOLBAR ─────────────────────────────────────────── */
+    /* ── TOOLBAR ────────────────────────────────────────────── */
     #toolbar {
       display: flex;
       align-items: center;
@@ -50,9 +63,9 @@
       padding: 10px 14px;
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 20px #00000044;
+      box-shadow: var(--shadow-sm);
       z-index: 100;
-      -webkit-app-region: drag; /* drag window dari toolbar */
+      -webkit-app-region: drag;
     }
 
     .nav-btn {
@@ -60,22 +73,28 @@
       background: var(--bg-input);
       border: 1px solid var(--border);
       color: var(--text-dim);
-      width: 32px;
-      height: 32px;
+      width: 30px; height: 30px;
       border-radius: var(--radius);
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: all 0.15s;
       flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
     }
-    .nav-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+    .nav-btn:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+      box-shadow: 0 2px 8px var(--accent-glow);
+      transform: translateY(-1px);
+    }
     .nav-btn:active { transform: scale(0.95); }
     .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
-    /* ── URL BAR ─────────────────────────────────────────── */
+    /* ── URL BAR ────────────────────────────────────────────── */
     #url-wrap {
       -webkit-app-region: no-drag;
       flex: 1;
@@ -84,16 +103,18 @@
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 0 14px;
-      gap: 8px;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      padding: 0 13px;
+      gap: 7px;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
     }
     #url-wrap:focus-within {
       border-color: var(--accent);
+      background: var(--bg-panel);
       box-shadow: 0 0 0 3px var(--accent-glow);
     }
 
-    .url-icon { color: var(--text-dim); font-size: 12px; flex-shrink: 0; }
+    .url-icon { color: var(--text-faint); font-size: 11px; flex-shrink: 0; }
 
     #url-bar {
       flex: 1;
@@ -101,54 +122,65 @@
       border: none;
       outline: none;
       color: var(--text);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
+      font-family: 'Fira Code', monospace;
+      font-size: 12px;
       padding: 7px 0;
     }
+    #url-bar::placeholder { color: var(--text-faint); }
 
-    #url-bar::placeholder { color: var(--text-dim); }
-
-    /* ── VERSI BADGE ─────────────────────────────────────── */
+    /* ── VERSION BADGE ──────────────────────────────────────── */
     #version-badge {
       -webkit-app-region: no-drag;
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
-      background: var(--bg-mid);
+      padding: 5px 11px;
+      background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 20px;
       font-size: 11px;
+      font-family: 'Fira Code', monospace;
       color: var(--text-dim);
       white-space: nowrap;
       cursor: pointer;
       transition: all 0.2s;
       flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
     }
     #version-badge:hover {
       border-color: var(--accent);
       color: var(--accent);
-      box-shadow: 0 0 8px var(--accent-glow);
+      background: var(--accent-soft);
     }
     #version-badge .dot {
       width: 6px; height: 6px;
       border-radius: 50%;
       background: var(--success);
+      box-shadow: 0 0 0 2px var(--success-soft);
       flex-shrink: 0;
     }
-    #version-badge .dot.checking { background: var(--warning); animation: pulse 1s infinite; }
-    #version-badge .dot.update   { background: var(--danger); animation: pulse 0.7s infinite; }
+    #version-badge .dot.checking {
+      background: var(--warning);
+      box-shadow: 0 0 0 2px var(--warning-soft);
+      animation: pulse 1s infinite;
+    }
+    #version-badge .dot.update {
+      background: var(--danger);
+      box-shadow: 0 0 0 2px var(--danger-soft);
+      animation: pulse 0.7s infinite;
+    }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; }
-      50%       { opacity: 0.3; }
+      50%       { opacity: 0.35; }
     }
 
-    /* ── WEBVIEW ─────────────────────────────────────────── */
+    /* ── WEBVIEW ────────────────────────────────────────────── */
     #browser-wrap {
       flex: 1;
       position: relative;
       overflow: hidden;
+      background: var(--bg-mid);
     }
 
     webview {
@@ -158,13 +190,14 @@
       display: flex;
     }
 
-    /* ── UPDATE MODAL ────────────────────────────────────── */
+    /* ── UPDATE MODAL ───────────────────────────────────────── */
     #modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: #00000088;
-      backdrop-filter: blur(4px);
+      background: rgba(28,25,23,0.35);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       z-index: 999;
       align-items: center;
       justify-content: center;
@@ -174,59 +207,80 @@
     #modal {
       background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px 32px;
-      width: 460px;
-      box-shadow: 0 20px 60px #00000088;
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      width: 440px;
+      box-shadow: var(--shadow-lg);
       animation: slideUp 0.25s ease;
     }
     @keyframes slideUp {
-      from { transform: translateY(20px); opacity: 0; }
+      from { transform: translateY(16px); opacity: 0; }
       to   { transform: translateY(0);    opacity: 1; }
     }
 
-    #modal h2 {
+    .modal-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(67,56,202,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 14px;
     }
-    #modal p { color: var(--text-dim); font-size: 14px; line-height: 1.6; margin-bottom: 12px; }
+
+    #modal h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    #modal p {
+      color: var(--text-dim);
+      font-size: 13px;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
 
     .version-row {
       display: flex;
       justify-content: space-between;
       background: var(--bg-input);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 16px;
-      margin: 16px 0;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
+      padding: 11px 14px;
+      margin: 14px 0;
+      font-family: 'Fira Code', monospace;
+      font-size: 12px;
     }
     .version-row span { color: var(--text-dim); }
-    .version-row strong { color: var(--text); }
-    .version-row .new { color: var(--success); }
+    .version-row strong { color: var(--text); font-weight: 500; }
+    .version-row .new { color: var(--success); font-weight: 500; }
 
     .release-notes {
       background: var(--bg-mid);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px;
-      font-size: 12.5px;
+      padding: 11px 13px;
+      font-size: 12px;
+      font-family: 'Fira Code', monospace;
       color: var(--text-dim);
       margin-bottom: 20px;
-      max-height: 100px;
+      max-height: 90px;
       overflow-y: auto;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
-    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
 
     .btn {
-      padding: 9px 20px;
+      padding: 8px 18px;
       border-radius: var(--radius);
       border: none;
       cursor: pointer;
-      font-size: 14px;
-      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
       font-weight: 500;
       transition: all 0.15s;
     }
@@ -235,41 +289,48 @@
       color: var(--text-dim);
       border: 1px solid var(--border);
     }
-    .btn-secondary:hover { background: var(--bg-mid); color: var(--text); }
+    .btn-secondary:hover { background: var(--bg-hover); color: var(--text); }
     .btn-primary {
       background: var(--accent);
       color: white;
+      box-shadow: 0 2px 8px var(--accent-glow);
     }
-    .btn-primary:hover { background: var(--accent-dim); box-shadow: 0 4px 14px var(--accent-glow); }
+    .btn-primary:hover {
+      background: var(--accent-dim);
+      box-shadow: 0 4px 16px var(--accent-glow);
+      transform: translateY(-1px);
+    }
 
-    /* ── STATUS BAR ──────────────────────────────────────── */
+    /* ── STATUS BAR ─────────────────────────────────────────── */
     #statusbar {
       display: flex;
       align-items: center;
-      padding: 4px 14px;
-      background: var(--bg-mid);
+      padding: 5px 14px;
+      background: var(--bg-panel);
       border-top: 1px solid var(--border);
       font-size: 11px;
-      color: var(--text-dim);
-      gap: 16px;
+      font-family: 'Fira Code', monospace;
+      color: var(--text-faint);
+      gap: 14px;
     }
     #statusbar #status-text { flex: 1; }
 
-    /* ── LOADING BAR ─────────────────────────────────────── */
+    /* ── LOADING BAR ────────────────────────────────────────── */
     #loading-bar {
       position: absolute;
       top: 0; left: 0;
       height: 2px;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--success));
+      background: linear-gradient(90deg, var(--accent), #818cf8);
+      border-radius: 0 2px 2px 0;
       transition: width 0.3s;
       z-index: 50;
     }
     #loading-bar.active { animation: loading 1.5s infinite; }
     @keyframes loading {
-      0%   { width: 0%;   left: 0; }
-      50%  { width: 60%;  left: 20%; }
-      100% { width: 0%;   left: 100%; }
+      0%   { width: 0%;   left: 0;    opacity: 1; }
+      60%  { width: 55%;  left: 20%;  opacity: 1; }
+      100% { width: 0%;   left: 100%; opacity: 0; }
     }
   </style>
 </head>

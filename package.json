@@ -1,7 +1,7 @@
 {
   "name": "my-browser",
   "productName": "MyBrowser",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Simple Electron Browser with auto-update support",
   "main": "src/main.js",
   "scripts": {
